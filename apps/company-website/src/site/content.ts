@@ -4,7 +4,7 @@
 export const company = {
   name: "Oreece",
   legalName: "Oreece Business Solutions",
-  email: "hello@oreece.com",
+  email: "hello@oreece.co.nz",
   careersEmail: "info.oreece@gmail.com",
   phone: "+64 22 354 1659",
   phoneHref: "tel:+64223541659",
