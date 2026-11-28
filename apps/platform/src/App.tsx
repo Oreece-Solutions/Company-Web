@@ -18,6 +18,8 @@ import TodayPage from "./pages/TodayPage";
 
 // Screens load when first opened, so the app starts fast.
 const InvoicesPage = lazy(() => import("./pages/InvoicesPage"));
+const AccountPage = lazy(() => import("./pages/AccountPage"));
+const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
 const InvoiceFormPage = lazy(() => import("./pages/InvoiceFormPage"));
 const InvoiceViewPage = lazy(() => import("./pages/InvoiceViewPage"));
 const ClientsPage = lazy(() => import("./pages/ClientsPage"));
@@ -74,6 +76,8 @@ const App = () => (
               <Suspense fallback={<div className="min-h-screen bg-background" />}>
               <Routes>
                 <Route path="/auth" element={<AuthPage />} />
+                <Route path="/reset-password" element={<ResetPasswordPage />} />
+                <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
                 <Route path="/" element={<ProtectedRoute><TodayPage /></ProtectedRoute>} />
                 <Route path="/dashboard" element={<Navigate to="/" replace />} />
                 <Route path="/leads" element={<ProtectedRoute need="sell"><LeadsPage /></ProtectedRoute>} />

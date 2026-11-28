@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Building2, ChevronLeft, ChevronRight, LogOut, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, LogOut, Search, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { format } from 'date-fns';
 import { useSales } from '@/contexts/SalesContext';
 import { useHq } from '@/contexts/HqContext';
@@ -22,7 +22,8 @@ export function Sidebar({
   const {
     signOut,
     user,
-    roles
+    roles,
+    hasMfa
   } = useAuth();
   // Phones start with the icon rail so the page keeps most of the width.
   const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
@@ -48,19 +49,17 @@ export function Sidebar({
   }} className={cn('fixed left-0 top-0 z-40 h-screen bg-sidebar border-r border-sidebar-border flex flex-col', className)}>
       {/* Logo */}
       <div className="flex h-16 items-center justify-between px-4 border-b border-sidebar-border">
-        <Link to="/" className="flex items-center gap-3 overflow-hidden">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-            <Building2 className="h-5 w-5" />
-          </div>
-          {!collapsed && <motion.span initial={{
-          opacity: 0
-        }} animate={{
-          opacity: 1
-        }} exit={{
-          opacity: 0
-        }} className="text-lg font-semibold text-sidebar-foreground whitespace-nowrap">
-              OREECE   
-            </motion.span>}
+        <Link to="/" className="flex items-center gap-3 overflow-hidden" aria-label="Oreece HQ home">
+          {collapsed ? (
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary">
+              <img src="/oreece-mono-white.png" alt="" className="h-4 w-auto" />
+            </span>
+          ) : (
+            <span className="flex items-center gap-2.5 whitespace-nowrap">
+              <img src="/oreece-logo-white.png" alt="Oreece." className="h-6 w-auto" />
+              <span className="rounded bg-sidebar-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-sidebar-primary-foreground">HQ</span>
+            </span>
+          )}
         </Link>
         <button onClick={() => setCollapsed(!collapsed)} className="flex h-8 w-8 items-center justify-center rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors">
           {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -112,9 +111,13 @@ export function Sidebar({
       }} className="text-xs text-sidebar-foreground/60 truncate px-1">
             {user.email}
           </motion.p>}
+        <Link to="/account" title={collapsed ? 'Account & security' : undefined} className={cn('flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors', location.pathname === '/account' ? 'bg-sidebar-accent text-sidebar-foreground' : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground', collapsed && 'justify-center px-0')}>
+          {hasMfa ? <ShieldCheck className="h-5 w-5 shrink-0" /> : <ShieldAlert className="h-5 w-5 shrink-0 text-warning" />}
+          {!collapsed && <span>Account &amp; security</span>}
+        </Link>
         <Button variant="ghost" onClick={handleLogout} className={cn('w-full justify-start gap-3 text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground', collapsed && 'justify-center px-0')}>
           <LogOut className="h-5 w-5 shrink-0" />
-          {!collapsed && <span>Logout</span>}
+          {!collapsed && <span>Sign out</span>}
         </Button>
       </div>
     </motion.aside>;

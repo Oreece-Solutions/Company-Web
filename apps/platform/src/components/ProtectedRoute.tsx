@@ -11,9 +11,9 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ children, need = 'team' }: ProtectedRouteProps) {
-  const { user, isLoading, roles, signOut } = useAuth();
+  const { user, isLoading, roles, aal, needsMfa, signOut } = useAuth();
 
-  if (isLoading || (user && roles === null)) {
+  if (isLoading || (user && (roles === null || aal === null))) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -22,6 +22,11 @@ export default function ProtectedRoute({ children, need = 'team' }: ProtectedRou
   }
 
   if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  // 2-step verification is on for this account but this session hasn't entered the code yet.
+  if (needsMfa) {
     return <Navigate to="/auth" replace />;
   }
 
