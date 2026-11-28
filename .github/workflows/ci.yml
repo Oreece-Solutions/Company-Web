@@ -1,0 +1,29 @@
+# Runs on every push and pull request: database tests (all migrations in an
+# in-memory Postgres, RLS on) and production builds of both apps.
+name: CI
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: Database tests (migrations, RLS, business rules)
+        run: yarn test:db
+      - name: Build internal platform (Oreece HQ)
+        run: yarn vercel:build:platform
+      - name: Build public website
+        run: yarn vercel:build
