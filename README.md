@@ -1,138 +1,84 @@
-# Company Web - Nx Monorepo
+# Oreece: website and Oreece HQ
 
-A modern React application built with Nx monorepo architecture, featuring a company website with responsive design and Supabase integration.
+One Nx monorepo with two React apps and one Supabase backend:
 
-## 🏗️ Architecture
+| App | Folder | Live | Who it's for |
+|---|---|---|---|
+| **Company website** | `apps/company-website` | https://www.oreece.co.nz | The public: services, pricing, work, careers, contact |
+| **Oreece HQ** | `apps/platform` | https://hq.oreece.co.nz | Oreece staff only (invite-only sign-in) |
 
-This project uses an **Nx monorepo** structure with the following organization:
+Both deploy automatically from `main` through two Vercel projects (`company-web` and `oreece-hq`).
+oreece.com and oreece.co.nz redirect to www.oreece.co.nz (`vercel.json`).
 
 ```
-company-web-monorepo/
-├── apps/
-│   └── company-website/          # Main React application
-├── libs/
-│   ├── shared/
-│   │   ├── ui/                   # Shared UI components (shadcn/ui)
-│   │   ├── utils/                # Utility functions and hooks
-│   │   ├── types/                # Shared TypeScript types
-│   │   └── data-access/          # Supabase client & API calls
-│   └── company-website/
-│       └── features/             # Feature-specific components
-├── supabase/                     # Supabase configuration
-└── nx.json                       # Nx workspace configuration
+apps/
+  company-website/        public site (Vite + React)
+  platform/               Oreece HQ (Vite + React); its own vercel.json (root directory apps/platform)
+libs/
+  shared/ui               shadcn/ui components used by both apps
+  shared/utils            helpers and hooks
+  shared/types            shared TypeScript types
+  shared/data-access      Supabase client + generated database types
+  company-website/features website-only components (e.g. Book a call)
+supabase/
+  migrations/             database schema, in order; never edit an applied migration, add a newer one
+  functions/              edge functions: send-contact-email, send-schedule-email, site-check
+  tests/                  database tests (all migrations in in-memory Postgres via PGlite, RLS on)
+.github/workflows/ci.yml  tests + both builds on every push and pull request
 ```
 
-## 🚀 Getting Started
+## What HQ does
 
-### Prerequisites
-- Node.js 18+ 
-- Yarn package manager
+| Area | Screens | Roles |
+|---|---|---|
+| Everyone | My work, Services, search (⌘K), Account & security | any role |
+| Sales | Leads, Pipeline, Quotes, Sales desk + scoreboard, Playbook, Onboarding, Weekly review | staff, admin |
+| Delivery | Projects, Client systems (uptime via site-check), Contractors, Timesheet, Support | staff, admin |
+| Billing | Invoices (NZ GST), Clients, Money + GST summary, Retainers, Expenses | staff, accountant, admin |
+| Admin | Hiring, Social approvals, Audit log, Settings | admin |
 
-### Installation
+Menus follow `apps/platform/src/lib/access.ts`; the database enforces the same rules again with row-level
+security (`is_team_member`, `can_sell`, `can_bill`, `is_admin`), so hiding a screen is never the only protection.
+
+## Security
+
+- **Invite-only:** public sign-up is disabled in Supabase Auth. Staff are invited from Supabase → Authentication → Users;
+  the invite link opens `/reset-password`, where they choose a password. An admin then gives them a role.
+- **Passwords:** at least 12 characters with upper case, lower case and a digit (Supabase setting + `PasswordRules`).
+- **2-step verification:** TOTP authenticator apps. Set up in Account & security; once on, every protected screen
+  requires the code (AAL2). Admins see a reminder until it's on.
+- **Sessions:** automatic sign-out after 2 hours of inactivity (shared across tabs); "sign out other devices".
+- **Audit log:** tamper-proof trigger-based history of changes (`/audit`, admin only).
+- **HQ hosting headers:** strict Content-Security-Policy, HSTS, `noindex`, no framing (`apps/platform/vercel.json`).
+- **Website forms:** the edge functions save the enquiry (lead + follow-up) first, then email it only if
+  `RESEND_API_KEY` is set, so an email outage never loses a lead.
+
+## Running it
+
+Requires Node 20+ and Yarn 1.
+
 ```bash
-# Install dependencies
 yarn install
-
-# Start development server
-yarn dev
-
-# Build for production
-yarn build
-
-# Run linting
-yarn lint
+yarn dev               # website  → http://localhost:8080
+yarn platform:dev      # Oreece HQ → http://localhost:4300 (uses the production database; sign in with your own account)
+yarn test:db           # database tests (migrations, RLS, business rules)
+yarn vercel:build      # production build of the website
+yarn vercel:build:platform   # production build of HQ
+npx tsc -p apps/platform/tsconfig.app.json --noEmit   # HQ type check
 ```
 
-## 📦 Available Scripts
+## Changing the database
 
-| Command | Description |
-|---------|-------------|
-| `yarn dev` | Start development server |
-| `yarn build` | Build for production |
-| `yarn lint` | Run ESLint |
-| `yarn nx graph` | Visualize project dependencies |
-| `yarn nx serve company-website` | Serve the main app |
-| `yarn nx build company-website` | Build the main app |
+1. Add a new file `supabase/migrations/YYYYMMDDhhmmss_name.sql` (never edit one that's already applied).
+2. Add or update tests in `supabase/tests/` and run `yarn test:db`.
+3. Apply it to production through the Supabase SQL editor, then push the app code that uses it.
 
-## 🏛️ Libraries
+## Edge function secrets (Supabase → Edge Functions → Secrets)
 
-### Shared Libraries
-- **`@company-web/shared/ui`** - All shadcn/ui components
-- **`@company-web/shared/utils`** - Utility functions and custom hooks
-- **`@company-web/shared/types`** - Shared TypeScript interfaces
-- **`@company-web/shared/data-access`** - Supabase client and API calls
+| Secret | Used by | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | send-contact-email, send-schedule-email | email each enquiry (optional) |
+| `CONTACT_TO` | same | recipient, e.g. hello@oreece.co.nz |
+| `CONTACT_FROM` | same | sender, once a domain is verified in Resend |
 
-### Feature Libraries
-- **`@company-web/features`** - Company website specific components
-
-## 🛠️ Development
-
-### Adding New Components
-```bash
-# Generate a new component in the features library
-yarn nx g @nx/react:component my-component --project=company-website-features
-
-# Generate a new component in the shared UI library
-yarn nx g @nx/react:component my-ui-component --project=shared-ui
-```
-
-### Adding New Libraries
-```bash
-# Generate a new shared library
-yarn nx g @nx/react:library my-lib --directory=libs/shared --importPath=@company-web/shared/my-lib
-```
-
-## 🔧 Configuration
-
-### Path Aliases
-The following path aliases are configured:
-- `@company-web/shared/ui` → `libs/shared/ui/src`
-- `@company-web/shared/utils` → `libs/shared/utils/src`
-- `@company-web/shared/types` → `libs/shared/types/src`
-- `@company-web/shared/data-access` → `libs/shared/data-access/src`
-- `@company-web/features` → `libs/company-website/features/src`
-
-### Build Configuration
-- **Vite** for fast development and building
-- **TypeScript** for type safety
-- **TailwindCSS** for styling
-- **ESLint** for code quality
-
-## 📱 Features
-
-- ✅ **Responsive Design** - Mobile-first approach with TailwindCSS
-- ✅ **Modern UI** - shadcn/ui component library
-- ✅ **Type Safety** - Full TypeScript support
-- ✅ **Performance** - Optimized with Vite and Nx caching
-- ✅ **Supabase Integration** - Backend services and edge functions
-- ✅ **Monorepo Benefits** - Code sharing and scalability
-
-## 🚀 Deployment
-
-The application builds to `dist/apps/company-website/` and can be deployed to any static hosting service.
-
-```bash
-# Build for production
-yarn build
-
-# Preview production build
-yarn preview
-```
-
-## 📊 Project Graph
-
-Visualize the project dependencies:
-```bash
-yarn nx graph
-```
-
-## 🤝 Contributing
-
-1. Create a feature branch
-2. Make your changes
-3. Run tests and linting
-4. Submit a pull request
-
-## 📄 License
-
-This project is private and proprietary.
+© Oreece Limited, New Zealand.
