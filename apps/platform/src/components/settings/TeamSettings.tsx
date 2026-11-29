@@ -18,8 +18,8 @@ const ROLE_OPTIONS = [
   { value: 'accountant', label: 'Accountant: sees all; invoices and payments only' },
 ];
 
-// Who can sign in and what they may do. New people sign up on the login page,
-// then appear here with no access until an admin gives them a role.
+// Who can sign in and what they may do. New people are invited from Supabase Auth (public
+// sign-up is off), then appear here with no access until an admin gives them a role.
 export function TeamSettings() {
   const { user } = useAuth();
   const [members, setMembers] = useState<Member[] | null>(null);
@@ -57,7 +57,7 @@ export function TeamSettings() {
         <h2 className="text-lg font-semibold">Team access</h2>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
-        New people create an account on the sign-in page, then appear here with no access until you choose a role.
+        Invite new people from Supabase → Authentication → Users → Invite user. Once they set a password they appear here with no access until you choose a role. To remove someone, choose No access.
         The database enforces these limits, whichever screen someone uses.
       </p>
       {members === null ? (
