@@ -201,6 +201,7 @@ function Footer() {
           <Link to="/about">{tr("About")}</Link>
           <Link to="/trust">{tr("Trust & security")}</Link>
           <Link to="/pricing">{tr("Website pricing")}</Link>
+          <Link to="/pricing#social">{tr("Social media pricing")}</Link>
           <Link to="/careers">{tr("Careers")}</Link>
           <Link to="/contact">{tr("Contact")}</Link>
           <Link to="/contact?type=rfp">{tr("Submit an RFP")}</Link>

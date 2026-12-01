@@ -99,7 +99,7 @@ export const pricingFaqs = [
   },
   {
     q: "What does the one-time setup fee cover?",
-    a: "Design, building your site, loading your content, connecting your domain and going live. During the Black Friday offer the setup fee on Basic and Standard is 50% off.",
+    a: "Design, building your site, loading your content, connecting your domain and going live.",
   },
   {
     q: "Can I move to a bigger plan later?",
@@ -109,4 +109,83 @@ export const pricingFaqs = [
     q: "What is the difference between monthly and annual billing?",
     a: "Same plan, same features. Annual billing is paid up front for the year and costs the same as 10 months — two months free.",
   },
+];
+
+// Social media management packages. Standard monthly prices, NZD excluding GST.
+export type SocialPlan = {
+  id: "starter" | "growth" | "pro";
+  name: string;
+  monthly: number;
+  blurb: string;
+  features: string[];
+  popular?: boolean;
+};
+
+export const socialPlans: SocialPlan[] = [
+  {
+    id: "starter",
+    name: "Starter",
+    monthly: 199,
+    blurb: "A steady, professional presence on two platforms.",
+    features: [
+      "8 posts a month",
+      "6 graphics or carousels + 2 short videos",
+      "Facebook and TikTok",
+      "Captions, content calendar and scheduling",
+      "Monthly performance summary",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    monthly: 349,
+    popular: true,
+    blurb: "More content, more platforms and someone answering your customers.",
+    features: [
+      "12 posts a month",
+      "8 graphics or carousels + 4 short videos",
+      "Facebook, Instagram and TikTok",
+      "2 Google Business Profile posts a month",
+      "Replies to comments and messages on weekdays",
+      "Monthly report + 20-minute call",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    monthly: 599,
+    blurb: "Full social presence plus a managed ad campaign.",
+    features: [
+      "16 posts a month",
+      "10 graphics or carousels + 6 short videos",
+      "Facebook, Instagram, TikTok and LinkedIn",
+      "4 Google Business Profile posts a month",
+      "Replies to comments and messages on weekdays",
+      "1 managed Facebook/Instagram ad campaign a month",
+      "Monthly report + 30-minute call",
+    ],
+  },
+];
+
+// Comparison table rows: [label, starter, growth, pro]. "✓" = included, "–" = not included.
+export const socialCompare: [string, string, string, string][] = [
+  ["Posts per month", "8", "12", "16"],
+  ["Branded graphics or carousels", "6", "8", "10"],
+  ["Short videos, up to 30 seconds", "2", "4", "6"],
+  ["Platforms", "Facebook, TikTok", "+ Instagram", "+ Instagram, LinkedIn"],
+  ["Captions and hashtag research", "✓", "✓", "✓"],
+  ["Monthly content calendar", "✓", "✓", "✓"],
+  ["Scheduling and publishing", "✓", "✓", "✓"],
+  ["Google Business Profile posts", "–", "2 a month", "4 a month"],
+  ["Replies to comments and messages", "–", "Weekdays", "Weekdays"],
+  ["Managed ad campaign", "–", "–", "1 a month"],
+  ["Monthly reporting", "Summary", "Report + 20-min call", "Report + 30-min call"],
+];
+
+export const socialTerms = [
+  "No setup fee.",
+  "3-month minimum, then month to month with 30 days' notice.",
+  "Videos are edited from your footage or stock clips. On-site filming is quoted separately.",
+  "Ad spend is paid separately. Follower and sales numbers are not guaranteed.",
+  "Your accounts and content stay yours.",
 ];

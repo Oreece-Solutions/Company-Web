@@ -4,7 +4,7 @@ import { Mail, Phone, Clock, MapPin, Loader2, CheckCircle2 } from "lucide-react"
 import { supabase } from "@company-web/shared/data-access";
 import { Layout, PageHero, WhatsAppIcon, usePageMeta } from "../site/Layout";
 import { company, services } from "../site/content";
-import { plans, saleLive } from "../site/pricing";
+import { plans, saleLive, socialPlans } from "../site/pricing";
 import { useT } from "../site/i18n";
 
 const empty = { name: "", email: "", phone: "", company: "", project: "", budget: "", timeline: "", message: "" };
@@ -34,8 +34,15 @@ const Contact = () => {
   const [type, setType] = useState<EnquiryType>(initialType);
   const current = enquiryTypes.find((t) => t.id === type)!;
   const plan = plans.find((p) => p.id === params.get("plan"));
+  const social = socialPlans.find((p) => p.id === params.get("social"));
   const [form, setForm] = useState(() =>
-    plan
+    social
+      ? {
+          ...empty,
+          project: "Social media package",
+          message: `I'm interested in the ${social.name} social media package ($${social.monthly} + GST a month).\n\nAbout my business: `,
+        }
+      : plan
       ? {
           ...empty,
           project: "Website plan",
@@ -170,6 +177,7 @@ const Contact = () => {
                       <option key={s.slug}>{tr(s.title)}</option>
                     ))}
                     <option>Website plan</option>
+                    <option>Social media package</option>
                     <option>Something else</option>
                   </select>
                 </Field>
