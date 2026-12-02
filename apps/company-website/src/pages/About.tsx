@@ -11,6 +11,15 @@ const values = [
   { word: "Mahi tahi", meaning: "Working together", body: "We work alongside your people, not around them, and leave you more capable than we found you." },
 ];
 
+// Hidden from the public; the founder section below is kept so it can be switched back on.
+const SHOW_LEADERSHIP = false;
+
+const brandValues = [
+  { title: "Innovation", body: "We bring modern tools and fresh thinking to everyday business problems, and recommend the simplest technology that solves the problem." },
+  { title: "Integrity", body: "We say what things cost, what they do and when they'll be done, and we keep our word." },
+  { title: "Impact", body: "Success is measured by what changes for our clients and their communities. Every project starts with the outcome it should change." },
+];
+
 const About = () => {
   const tr = useT();
   usePageMeta(
@@ -86,33 +95,67 @@ const About = () => {
       </section>
 
       <section className="py-20 sm:py-28">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <img
-              src="/Team/Nishan%20Gamage.png"
-              alt="Nishan Gamage, Founder and CEO of Oreece"
-              className="aspect-[4/5] w-full rounded-xl bg-surface object-cover"
-              loading="lazy"
-            />
+        <div className="wrap">
+          <span className="eyebrow">{tr("Vision & mission")}</span>
+          <h2 className="h-section mt-4 max-w-3xl">{tr("Why we do what we do.")}</h2>
+          <div className="mt-14 grid gap-5 lg:grid-cols-2">
+            <Reveal className="relative flex min-h-[320px] flex-col overflow-hidden rounded-2xl bg-[hsl(var(--ink))] p-8 text-white sm:p-12">
+              <div className="grid-lines absolute inset-0" aria-hidden />
+              <span className="pill-label relative border-white/20">{tr("Our vision")}</span>
+              <p className="relative mt-auto pt-10 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                {tr("Scaling brands through technology, scaling impact through purpose")}
+                <span className="text-[hsl(var(--brand-red))]">.</span>
+              </p>
+            </Reveal>
+            <Reveal delay={80} className="relative flex min-h-[320px] flex-col overflow-hidden rounded-2xl bg-[hsl(var(--brand-red))] p-8 text-white sm:p-12">
+              <span className="pill-label relative border-white/30">{tr("Our mission")}</span>
+              <p className="relative mt-auto pt-10 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+                {tr("Helping businesses scale and grow in the digital world while making a positive impact on communities, the environment and society.")}
+              </p>
+            </Reveal>
           </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            <span className="eyebrow">{tr("Leadership")}</span>
-            <h2 className="h-section mt-4">Nishan Gamage</h2>
-            <p className="mt-2 font-semibold text-muted-foreground">{tr("Founder & CEO")}</p>
-            <p className="lede mt-6">
-              Nishan founded Oreece to help businesses scale and grow in the digital world. He leads client
-              relationships and solution design, and personally oversees every engagement from first conversation to
-              launch.
-            </p>
-            <div className="mt-8">
-              <SocialLinks light items={founderSocials} owner="Nishan Gamage" />
-            </div>
-            <Link to="/contact" className="link-arrow mt-8">
-              Get in touch <ArrowRight className="h-4 w-4" />
-            </Link>
+          <div className="mt-16 grid gap-8 md:grid-cols-3">
+            {brandValues.map((v) => (
+              <div key={v.title} className="border-t-2 border-[hsl(var(--brand-red))] pt-5">
+                <h3 className="font-display text-2xl font-semibold">{tr(v.title)}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{tr(v.body)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* Founder / leadership section: hidden from the public for now. Set SHOW_LEADERSHIP to true to show it again. */}
+      {SHOW_LEADERSHIP && (
+        <section className="py-20 sm:py-28">
+          <div className="wrap grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <img
+                src="/Team/Nishan%20Gamage.png"
+                alt="Nishan Gamage, Founder and CEO of Oreece"
+                className="aspect-[4/5] w-full rounded-xl bg-surface object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <span className="eyebrow">{tr("Leadership")}</span>
+              <h2 className="h-section mt-4">Nishan Gamage</h2>
+              <p className="mt-2 font-semibold text-muted-foreground">{tr("Founder & CEO")}</p>
+              <p className="lede mt-6">
+                Nishan founded Oreece to help businesses scale and grow in the digital world. He leads client
+                relationships and solution design, and personally oversees every engagement from first conversation to
+                launch.
+              </p>
+              <div className="mt-8">
+                <SocialLinks light items={founderSocials} owner="Nishan Gamage" />
+              </div>
+              <Link to="/contact" className="link-arrow mt-8">
+                Get in touch <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <CtaBand />
     </Layout>
