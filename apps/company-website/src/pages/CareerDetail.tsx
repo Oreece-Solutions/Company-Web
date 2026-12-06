@@ -11,7 +11,7 @@ const CareerDetail = () => {
   const tr = useT();
   const { slug } = useParams();
   const job = jobs.find((j) => j.slug === slug && j.open);
-  usePageMeta(job ? `${job.title} (part-time, Auckland)` : "Careers", job?.summary ?? "");
+  usePageMeta(job ? `${job.title} (Auckland)` : "Careers", job?.summary ?? "");
 
   useEffect(() => {
     if (!job) return;
@@ -85,16 +85,15 @@ const CareerDetail = () => {
 
             <Block title={tr("What you’ll do")} items={job.duties} />
 
+            {job.skills && job.skills.length > 0 && <Block title={tr("Skills we look for")} items={job.skills} />}
+
             <div>
               <h2 className="text-2xl font-semibold">{tr("Who we’re looking for")}</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 We welcome students, recent graduates and emerging professionals studying or interested in:
               </p>
               <List items={job.studies} />
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                You don’t need to be an experienced salesperson. We value curiosity, clear communication, initiative and a
-                willingness to learn. An understanding of websites, software, CRM platforms, AI tools or digital marketing is an advantage.
-              </p>
+              {job.lookingFor && <p className="mt-6 leading-relaxed text-muted-foreground">{job.lookingFor}</p>}
             </div>
 
             <Block title={tr("What you’ll gain")} items={job.gains} />
@@ -103,8 +102,8 @@ const CareerDetail = () => {
               <h2 className="text-2xl font-semibold">{tr("How to apply")}</h2>
               <p className="mt-4 leading-relaxed">
                 Email <a href={mailto} className="font-semibold underline underline-offset-4">{company.careersEmail}</a> with the subject line{" "}
-                <strong>{subject}</strong>. Include a short introduction: your technical interests, relevant studies or projects, and why
-                you’d like to work with Oreece.
+                <strong>{subject}</strong>.{" "}
+                {job.applyTip ?? "Include a short introduction: your interests, relevant studies or projects, and why you’d like to work with Oreece."}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Applicants must have the legal right to do this work in New Zealand and meet any visa conditions. Student visa holders are

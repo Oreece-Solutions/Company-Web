@@ -5,7 +5,7 @@ export const company = {
   name: "Oreece",
   legalName: "Oreece Business Solutions",
   email: "hello@oreece.co.nz",
-  careersEmail: "info.oreece@gmail.com",
+  careersEmail: "careers@oreece.co.nz",
   phone: "+64 22 354 1659",
   phoneHref: "tel:+64223541659",
   whatsapp: "https://wa.me/64223541659?text=" + encodeURIComponent("Kia ora Oreece, I'd like to talk about a project."),
@@ -409,6 +409,12 @@ export type Job = {
   summary: string;
   intro: string[];
   duties: string[];
+  /** Skills and qualities we look for. */
+  skills?: string[];
+  /** Paragraph under "Who we're looking for". */
+  lookingFor?: string;
+  /** What to include when applying. */
+  applyTip?: string;
   studies: string[];
   gains: string[];
   details: { label: string; value: string }[];
@@ -420,6 +426,319 @@ export type Job = {
 };
 
 export const jobs: Job[] = [
+  {
+    slug: "full-stack-developer-intern",
+    open: true,
+    title: "Full-stack Developer Intern",
+    type: "Internship · Auckland · Part-time",
+    summary:
+      "Build features end to end, from React interfaces to Supabase and PostgreSQL back ends, on live client projects.",
+    intro: [
+      "Oreece Limited is looking for a Full-stack Developer Intern to join our delivery team in Auckland.",
+      "You’ll work across the whole stack on real client websites, portals and business systems, from the screen a customer taps to the database behind it, with code review and guidance from experienced developers.",
+    ],
+    duties: [
+      "Build features end to end across React front ends and Supabase / PostgreSQL back ends",
+      "Design simple database tables, APIs and server functions for client projects",
+      "Connect apps to third-party services such as payments, email and maps",
+      "Write clean, readable TypeScript and take part in code review",
+      "Fix bugs and improve performance on live client systems",
+      "Help write documentation so clients can run what we build",
+    ],
+    skills: [
+      "Some experience with JavaScript or TypeScript, from study or personal projects",
+      "A basic understanding of HTML, CSS and React (or a similar framework)",
+      "Familiarity with SQL or a willingness to learn it",
+      "Comfort using Git and GitHub",
+      "Curiosity about how front end and back end fit together",
+    ],
+    lookingFor:
+      "You don’t need commercial experience, and career changers are welcome. We value curiosity, initiative, clear communication and a willingness to learn.",
+    applyTip: "Include your CV and a link to your GitHub or portfolio. Tell us about one project you’ve built and what you’d do differently next time.",
+    studies: [
+      "Computer Science or Software Engineering",
+      "Information Technology or Web Development",
+      "A bootcamp or self-taught path with projects to show",
+    ],
+    gains: [
+      "Experience shipping real features to live client systems",
+      "Code review and mentoring from our team",
+      "A portfolio of launched work you can talk about in interviews",
+      "Exposure to the full project cycle, from requirements to launch",
+      "A reference and room to grow into a junior developer role",
+    ],
+    details: [
+      { label: "Company", value: "Oreece Limited" },
+      { label: "Location", value: "Auckland, New Zealand" },
+      { label: "Position", value: "Internship" },
+      { label: "Hours", value: "Part-time, agreed with you at interview" },
+      { label: "Experience", value: "Students and recent graduates welcome" },
+    ],
+    employmentType: "INTERN",
+    datePosted: "2026-12-06",
+    validThrough: "2027-01-31",
+  },
+  {
+    slug: "front-end-developer-intern",
+    open: true,
+    title: "Front-end Developer Intern",
+    type: "Internship · Auckland · Part-time",
+    summary:
+      "Build responsive, accessible pages and UI for live client websites using React, TypeScript and Tailwind CSS.",
+    intro: [
+      "Oreece Limited is looking for a Front-end Developer Intern who cares about clean, fast and accessible interfaces.",
+      "You’ll turn designs into working pages for real New Zealand businesses, improve existing sites and learn how professional front-end work is planned, reviewed and launched.",
+    ],
+    duties: [
+      "Build responsive pages and components from designs in React, TypeScript and Tailwind CSS",
+      "Make sites fast, accessible (WCAG) and easy to use on phones",
+      "Improve existing client websites and fix layout bugs across browsers",
+      "Work with our designers on UI details, spacing and typography",
+      "Help with SEO basics such as page titles, meta data and image optimisation",
+      "Take part in code review and keep components tidy and reusable",
+    ],
+    skills: [
+      "Solid HTML and CSS, and some JavaScript or TypeScript",
+      "Some experience with React or another component framework",
+      "An eye for detail: alignment, spacing and consistency",
+      "Basic Git and GitHub skills",
+      "Interest in accessibility and performance",
+    ],
+    lookingFor:
+      "You don’t need commercial experience, and career changers are welcome. We value curiosity, initiative, clear communication and a willingness to learn.",
+    applyTip: "Include your CV and a link to your portfolio or GitHub. Point us to one page or component you’re proud of.",
+    studies: [
+      "Computer Science, Software Engineering or IT",
+      "Web Development or Interaction Design",
+      "A bootcamp or self-taught path with projects to show",
+    ],
+    gains: [
+      "Real, launched client websites for your portfolio",
+      "Code review and mentoring from our team",
+      "Practical experience with a modern React and Tailwind stack",
+      "An understanding of how design, SEO and development work together",
+      "A reference and room to grow into a junior developer role",
+    ],
+    details: [
+      { label: "Company", value: "Oreece Limited" },
+      { label: "Location", value: "Auckland, New Zealand" },
+      { label: "Position", value: "Internship" },
+      { label: "Hours", value: "Part-time, agreed with you at interview" },
+      { label: "Experience", value: "Students and recent graduates welcome" },
+    ],
+    employmentType: "INTERN",
+    datePosted: "2026-12-06",
+    validThrough: "2027-01-31",
+  },
+  {
+    slug: "back-end-developer-intern",
+    open: true,
+    title: "Back-end Developer Intern",
+    type: "Internship · Auckland · Part-time",
+    summary:
+      "Build APIs, database schemas and integrations that power client websites, portals and automation.",
+    intro: [
+      "Oreece Limited is looking for a Back-end Developer Intern who enjoys data, logic and making systems work reliably.",
+      "You’ll help build the server side of client projects: databases, APIs, authentication and the integrations that connect a business’s tools together.",
+    ],
+    duties: [
+      "Design and update PostgreSQL database tables, relationships and security rules in Supabase",
+      "Build APIs and server functions in Node.js and TypeScript",
+      "Integrate third-party services such as Stripe, Xero, Google and email providers",
+      "Automate business workflows with tools such as n8n",
+      "Write tests and logging so problems are easy to find",
+      "Keep client data secure and in line with the NZ Privacy Act",
+    ],
+    skills: [
+      "Some experience with JavaScript, TypeScript, Python or a similar language",
+      "A basic understanding of SQL and relational databases",
+      "Knowing what an API is and how HTTP requests work",
+      "Comfort using Git and the command line",
+      "A careful, security-minded approach",
+    ],
+    lookingFor:
+      "You don’t need commercial experience, and career changers are welcome. We value curiosity, initiative, clear communication and a willingness to learn.",
+    applyTip: "Include your CV and a link to your GitHub. Tell us about an API, database or script you’ve built.",
+    studies: [
+      "Computer Science or Software Engineering",
+      "Information Technology or Information Systems",
+      "Data or database-focused study",
+    ],
+    gains: [
+      "Experience building back ends that real businesses rely on",
+      "Hands-on work with Supabase, PostgreSQL and integrations",
+      "Code review and mentoring from our team",
+      "An understanding of security and privacy in practice",
+      "A reference and room to grow into a junior developer role",
+    ],
+    details: [
+      { label: "Company", value: "Oreece Limited" },
+      { label: "Location", value: "Auckland, New Zealand" },
+      { label: "Position", value: "Internship" },
+      { label: "Hours", value: "Part-time, agreed with you at interview" },
+      { label: "Experience", value: "Students and recent graduates welcome" },
+    ],
+    employmentType: "INTERN",
+    datePosted: "2026-12-06",
+    validThrough: "2027-01-31",
+  },
+  {
+    slug: "devops-engineer-intern",
+    open: true,
+    title: "DevOps Engineer Intern",
+    type: "Internship · Auckland · Part-time",
+    summary:
+      "Help us deploy, monitor and secure client apps with CI/CD, Vercel, Supabase and GitHub Actions.",
+    intro: [
+      "Oreece Limited is looking for a DevOps Engineer Intern who likes automation, reliability and keeping things running smoothly.",
+      "You’ll help us improve how we build, test, deploy and look after client websites and systems, so releases are safe and problems are caught early.",
+    ],
+    duties: [
+      "Set up and improve CI/CD pipelines with GitHub Actions",
+      "Manage deployments and environments on Vercel and Supabase",
+      "Look after environment variables, secrets, domains and DNS",
+      "Set up monitoring, uptime checks, error alerts and backups",
+      "Help keep dependencies up to date and fix security warnings",
+      "Document deployment steps and runbooks for the team",
+    ],
+    skills: [
+      "An interest in automation, cloud platforms and reliability",
+      "Comfort using the command line, Git and GitHub",
+      "A basic understanding of how websites are hosted (DNS, HTTPS, servers)",
+      "Some scripting in Bash, JavaScript or Python",
+      "A methodical, careful approach to changes",
+    ],
+    lookingFor:
+      "You don’t need commercial experience, and career changers are welcome. We value curiosity, initiative, clear communication and a willingness to learn.",
+    applyTip: "Include your CV and a link to your GitHub. Tell us about anything you’ve automated, deployed or self-hosted.",
+    studies: [
+      "Computer Science, Software Engineering or IT",
+      "Networking, Cloud Computing or Cybersecurity",
+      "Information Systems",
+    ],
+    gains: [
+      "Hands-on experience running production websites and systems",
+      "Practical CI/CD, cloud and security skills",
+      "Mentoring and review from our team",
+      "An understanding of how professional teams release software safely",
+      "A reference and room to grow into a DevOps or cloud role",
+    ],
+    details: [
+      { label: "Company", value: "Oreece Limited" },
+      { label: "Location", value: "Auckland, New Zealand" },
+      { label: "Position", value: "Internship" },
+      { label: "Hours", value: "Part-time, agreed with you at interview" },
+      { label: "Experience", value: "Students and recent graduates welcome" },
+    ],
+    employmentType: "INTERN",
+    datePosted: "2026-12-06",
+    validThrough: "2027-01-31",
+  },
+  {
+    slug: "quality-assurance-intern",
+    open: true,
+    title: "Quality Assurance Intern",
+    type: "Internship · Auckland · Part-time",
+    summary:
+      "Test client websites and systems before launch, write clear bug reports and help automate tests with Playwright.",
+    intro: [
+      "Oreece Limited is looking for a Quality Assurance (QA) Intern with a sharp eye for detail.",
+      "You’ll make sure every website and system we hand over works properly for real users, on real devices, before it goes live.",
+    ],
+    duties: [
+      "Test client websites, forms and systems before each launch",
+      "Write test cases and checklists based on project requirements",
+      "Report bugs clearly, with steps to reproduce, screenshots and priority",
+      "Check mobile layouts, browsers, accessibility and page speed",
+      "Help build automated tests with Playwright",
+      "Re-test fixes and confirm issues are closed",
+    ],
+    skills: [
+      "Strong attention to detail and a methodical approach",
+      "Clear written English for bug reports",
+      "Comfort using different browsers, devices and tools",
+      "Basic HTML and JavaScript knowledge is an advantage",
+      "Curiosity about how things break and why",
+    ],
+    lookingFor:
+      "You don’t need commercial experience, and career changers are welcome. We value curiosity, initiative, clear communication and a willingness to learn.",
+    applyTip: "Include your CV and, if you can, an example bug report or test plan you’ve written (from study or a personal project).",
+    studies: [
+      "Software Engineering, Computer Science or IT",
+      "Information Systems",
+      "Software testing courses or certifications (such as ISTQB)",
+    ],
+    gains: [
+      "Real QA experience on live client projects",
+      "Practical skills in test planning and test automation",
+      "Mentoring from our team",
+      "An understanding of the full software delivery cycle",
+      "A reference and room to grow into a QA or developer role",
+    ],
+    details: [
+      { label: "Company", value: "Oreece Limited" },
+      { label: "Location", value: "Auckland, New Zealand" },
+      { label: "Position", value: "Internship" },
+      { label: "Hours", value: "Part-time, agreed with you at interview" },
+      { label: "Experience", value: "Students and recent graduates welcome" },
+    ],
+    employmentType: "INTERN",
+    datePosted: "2026-12-06",
+    validThrough: "2027-01-31",
+  },
+  {
+    slug: "technical-business-systems-analyst-intern",
+    open: true,
+    title: "Technical Business Systems Analyst Intern",
+    type: "Internship · Auckland · Part-time",
+    summary:
+      "Work with clients to understand how their business runs, then turn their needs into clear requirements for our developers.",
+    intro: [
+      "Oreece Limited is looking for a Technical Business Systems Analyst Intern who enjoys both people and problem-solving.",
+      "You’ll be the bridge between our clients and our developers: learning how a business works, finding where software, CRM or automation would help, and writing it down clearly so the right thing gets built.",
+    ],
+    duties: [
+      "Join client meetings and map how their business processes work today",
+      "Turn client needs into clear requirements, user stories and acceptance criteria",
+      "Draw simple process maps and workflow diagrams",
+      "Help design CRM, automation and software workflows",
+      "Support testing and check that what we build matches what was agreed",
+      "Write user guides and training notes for clients",
+    ],
+    skills: [
+      "Clear written and spoken English",
+      "A logical, structured way of thinking",
+      "An interest in how businesses run and how technology helps",
+      "Comfort with tools such as Excel, Google Sheets, Notion or diagramming apps",
+      "Some understanding of databases, CRMs or software is an advantage",
+    ],
+    lookingFor:
+      "You don’t need commercial experience, and career changers are welcome. We value curiosity, initiative, clear communication and a willingness to learn.",
+    applyTip: "Include your CV and a short cover note. Tell us about a time you explained something technical in simple words, or improved a process.",
+    studies: [
+      "Business Informatics or Information Systems",
+      "Business Analytics or Business Administration",
+      "Information Technology or Computer Science",
+      "IT Project Management or Digital Transformation",
+    ],
+    gains: [
+      "Real experience as a business or systems analyst on client projects",
+      "Skills in requirements, process mapping and stakeholder communication",
+      "Mentoring from our team",
+      "An understanding of how software projects are scoped and delivered",
+      "A reference and room to grow into a business analyst or consulting role",
+    ],
+    details: [
+      { label: "Company", value: "Oreece Limited" },
+      { label: "Location", value: "Auckland, New Zealand" },
+      { label: "Position", value: "Internship" },
+      { label: "Hours", value: "Part-time, agreed with you at interview" },
+      { label: "Experience", value: "Students and recent graduates welcome" },
+    ],
+    employmentType: "INTERN",
+    datePosted: "2026-12-06",
+    validThrough: "2027-01-31",
+  },
   {
     slug: "technical-business-development-representative",
     open: true,
@@ -440,6 +759,9 @@ export const jobs: Job[] = [
       "Keep prospect information and sales activity up to date in our CRM",
       "Learn how technology projects move from first conversation to delivery",
     ],
+    lookingFor:
+      "You don’t need to be an experienced salesperson. We value curiosity, clear communication, initiative and a willingness to learn. An understanding of websites, software, CRM platforms, AI tools or digital marketing is an advantage.",
+    applyTip: "Include a short introduction: your technical interests, relevant studies or projects, and why you’d like to work with Oreece.",
     studies: [
       "Information Technology or Computer Science",
       "Software Engineering or Web Development",
@@ -471,7 +793,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "software-engineering-intern",
-    open: true,
+    open: false,
     title: "Software Engineering Intern",
     type: "Internship · Flexible",
     summary:

@@ -6,8 +6,8 @@ import { useT } from "../site/i18n";
 
 const perks = [
   "Real projects for real clients from week one",
-  "Mentoring and feedback from our founder",
-  "Flexible hours that fit around study",
+  "Mentoring and code review from our team",
+  "Internships in development, DevOps, QA and business analysis",
   "Modern stack: React, TypeScript, Supabase, AI tooling",
 ];
 
